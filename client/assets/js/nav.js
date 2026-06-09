@@ -59,7 +59,8 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     try {
         const response = await fetch('/api/auth/current');
-        const data = await response.json();
+        const text = await response.text();
+        const data = text ? JSON.parse(text) : {};
         if (!data.user) return;
 
         const panelLink = ['admin', 'moderator'].includes(data.user.role)

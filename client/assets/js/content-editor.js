@@ -46,7 +46,13 @@
             headers: { 'Content-Type': 'application/json', ...(options.headers || {}) },
             ...options
         });
-        const data = await response.json();
+        const text = await response.text();
+        let data = {};
+        try {
+            data = text ? JSON.parse(text) : {};
+        } catch (error) {
+            throw new Error(text || `Сервер вернул не JSON. Статус: ${response.status}`);
+        }
         if (!response.ok || data.success === false) throw new Error(data.error || 'Ошибка');
         return data;
     }

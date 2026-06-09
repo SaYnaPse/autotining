@@ -40,11 +40,21 @@ function openAppointmentModal(serviceId = null, serviceTitle = null) {
     });
 }
 
+
+async function readJsonResponse(response) {
+    const text = await response.text();
+    try {
+        return text ? JSON.parse(text) : {};
+    } catch (error) {
+        return { success: false, error: text || `Сервер вернул не JSON. Статус: ${response.status}` };
+    }
+}
+
 // Проверка авторизации (для использования на других страницах)
 async function checkAuth() {
     try {
         const response = await fetch('/api/auth/current');
-        const result = await response.json();
+        const result = await readJsonResponse(response);
         return result.user;
     } catch (error) {
         console.error('Auth check error:', error);
@@ -63,7 +73,7 @@ async function createAppointment(appointmentData) {
             body: JSON.stringify(appointmentData)
         });
         
-        const result = await response.json();
+        const result = await readJsonResponse(response);
         return result;
     } catch (error) {
         console.error('Error creating appointment:', error);
@@ -124,7 +134,7 @@ async function logout() {
             method: 'POST'
         });
         
-        const result = await response.json();
+        const result = await readJsonResponse(response);
         
         if (result.success) {
             window.location.reload();

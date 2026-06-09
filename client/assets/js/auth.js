@@ -9,7 +9,12 @@ async function apiRequest(url, options = {}) {
             ...options
         });
         
-        return await response.json();
+        const text = await response.text();
+        try {
+            return text ? JSON.parse(text) : {};
+        } catch (error) {
+            return { success: false, error: text || `Сервер вернул не JSON. Статус: ${response.status}` };
+        }
     } catch (error) {
         console.error('API request failed:', error);
         return { error: 'Ошибка соединения с сервером' };

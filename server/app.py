@@ -150,10 +150,15 @@ class ContentBlockDTO(BaseModel):
 # Вспомогательные функции БД и безопасности
 # ─────────────────────────────────────────────────────────────────────────────
 def get_db() -> sqlite3.Connection:
-    """Открывает подключение к SQLite и включает внешние ключи."""
-    conn = sqlite3.connect(DB_PATH)
+    """Открывает подключение к SQLite и включает внешние ключи.
+
+    timeout и busy_timeout нужны на хостинге, чтобы короткие одновременные
+    запросы админки не давали необработанную ошибку database is locked.
+    """
+    conn = sqlite3.connect(DB_PATH, timeout=30)
     conn.row_factory = sqlite3.Row
     conn.execute('PRAGMA foreign_keys = ON')
+    conn.execute('PRAGMA busy_timeout = 30000')
     return conn
 
 
@@ -1460,6 +1465,21 @@ def root_assets(asset_name: str):
 async def http_error_handler(_request: Request, exc: HTTPException):
     """Возвращаем ошибки API в едином JSON-формате, который понимает фронтенд."""
     return JSONResponse(status_code=exc.status_code, content={'success': False, 'error': exc.detail})
+
+
+@app.exception_handler(Exception)
+async def unhandled_error_handler(request: Request, exc: Exception):
+    """Не даём серверу отдавать HTML/текст вместо JSON.
+
+    Именно из-за HTML/текста браузер показывал ошибку
+    "JSON.parse: unexpected character..." в админке. Теперь фронтенд
+    получит нормальный JSON и покажет реальную причину ошибки.
+    """
+    print(f'Unhandled error on {request.method} {request.url.path}: {type(exc).__name__}: {exc}')
+    return JSONResponse(
+        status_code=500,
+        content={'success': False, 'error': f'{type(exc).__name__}: {exc}'},
+    )
 
 
 if __name__ == '__main__':

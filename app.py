@@ -5,6 +5,15 @@
 """
 
 import os
+import sys
+from pathlib import Path
+
+# На Render проект может запускаться не через Docker. Тогда зависимости из папки
+# vendor тоже должны быть доступны Python.
+VENDOR_DIR = Path(__file__).resolve().parent / 'vendor'
+if VENDOR_DIR.exists():
+    sys.path.insert(0, str(VENDOR_DIR))
+
 import uvicorn
 
 if __name__ == '__main__':
