@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Услуги</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-services">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/" class="">Главная</a></li><li><a href="services.html" class="active">Услуги</a></li><li><a href="gallery.html" class="">Галерея</a></li><li><a href="portfolio.html" class="">Портфолио</a></li><li><a href="about.html" class="">О нас</a></li><li><a href="contacts.html" class="">Контакты</a></li><li><a href="aihelper.html" class="">ИИ-помощник</a></li><li><a href="tuning.html" class="">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline">Войти</a>
+        <a href="tuning.html" class="btn">Заявка</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="customer-site services-clean-page">
+  <section class="customer-hero services-hero-clean">
+    <div class="container customer-hero-grid">
+      <div class="customer-hero-card">
+        <span class="section-label">Каталог услуг</span>
+        <h1>Выберите доработку для своего автомобиля</h1>
+        <p>В каталоге собраны основные направления тюнинга: внешний стиль, интерьер, защита, мультимедиа и технические работы.</p>
+        <div class="hero-actions-clean"><a class="btn" href="#catalog">Перейти к каталогу</a><a class="btn btn-outline" href="tuning.html">Оставить заявку</a></div>
+      </div>
+      <aside class="customer-info-card"><span class="section-label">Как выбрать</span><h2>Фильтр поможет быстрее найти нужную услугу</h2><p>Выберите категорию, посмотрите стоимость и откройте карточку услуги, чтобы оставить заявку.</p><div class="info-list-clean"><div><span>✓</span><strong>Понятные цены</strong></div><div><span>✓</span><strong>Описание работ</strong></div><div><span>✓</span><strong>Быстрая запись</strong></div></div></aside>
+    </div>
+  </section>
+  <section class="section" id="catalog">
+    <div class="container">
+      <div class="section-head"><div><span class="section-label">Услуги</span><h2>Каталог работ тюнинг-ателье</h2></div><p>Найдите подходящую услугу, изучите детали и отправьте заявку на консультацию.</p></div>
+      <div class="alfa-catalog-layout clean-catalog-layout">
+        <aside class="alfa-filter-panel clean-filter"><h3>Подбор услуги</h3><p>Фильтруйте каталог по названию, категории и стоимости.</p><div class="service-toolbar"><input id="serviceSearch" type="search" placeholder="Поиск по услуге"><select id="serviceCategory"><option value="">Все категории</option></select><select id="serviceSort"><option value="default">Сначала актуальные</option><option value="priceAsc">Сначала дешевле</option><option value="priceDesc">Сначала дороже</option><option value="durationAsc">Быстрее выполнить</option></select></div><a class="btn btn-full" href="tuning.html">Оставить заявку</a></aside>
+        <div id="servicesGrid" class="services-row-dynamic"></div>
+      </div>
+    </div>
+  </section>
+  <section class="section process-section-clean"><div class="container"><div class="section-head"><div><span class="section-label">Оформление</span><h2>Как проходит заказ услуги</h2></div><p>Все действия понятны клиенту и не требуют долгих звонков до первичной консультации.</p></div><div class="process-grid-clean"><article><span>01</span><h3>Выберите услугу</h3><p>Откройте карточку, изучите описание и ориентировочную стоимость.</p></article><article><span>02</span><h3>Опишите автомобиль</h3><p>Укажите модель, год выпуска и пожелания по работам.</p></article><article><span>03</span><h3>Прикрепите фото</h3><p>Фотография поможет точнее оценить объём работ.</p></article><article><span>04</span><h3>Получите консультацию</h3><p>Сотрудник свяжется с вами и согласует детали.</p></article></div></div></section>
+</main>
+<div id="serviceDetailModal" class="modal"><div class="modal-content modal-wide"><span class="close" data-close="serviceDetailModal">&times;</span><div id="serviceDetailContent"></div></div></div>
+<div id="appointmentModal" class="modal"><div class="modal-content"><span class="close" data-close="appointmentModal">&times;</span><span class="section-label">Онлайн-заявка</span><h2>Запись на услугу</h2><p>Выбранная услуга: <strong id="selectedService">—</strong></p><form id="appointmentForm" class="request-form clean-form"><input type="hidden" id="appointmentServiceId"><div class="form-grid"><div class="form-group"><label>Модель автомобиля</label><input id="carModel" placeholder="Например, BMW M4" required></div><div class="form-group"><label>Год выпуска</label><input id="carYear" type="number" min="1970" max="2035"></div><div class="form-group"><label>Дата визита</label><input id="appointmentDate" type="datetime-local"></div><div class="form-group"><label>Фото автомобиля</label><input id="appointmentPhoto" type="file" accept="image/png,image/jpeg,image/webp"><small>Фото поможет мастеру оценить задачу.</small></div></div><div class="form-group"><label>Комментарий</label><textarea id="appointmentDescription" rows="4" placeholder="Опишите задачу"></textarea></div><button class="btn btn-full" type="submit">Отправить заявку</button><p id="appointmentMessage" class="page-message"></p></form></div></div>
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links"><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a></div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/services.js"></script>
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

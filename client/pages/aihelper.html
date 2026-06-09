@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — ИИ-помощник</title>
+  <link rel="stylesheet" href="css/style.css?v=404">
+</head>
+<body class="page-aihelper">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/">Главная</a></li><li><a href="services.html">Услуги</a></li><li><a href="gallery.html">Галерея</a></li><li><a href="portfolio.html">Портфолио</a></li><li><a href="about.html">О нас</a></li><li><a href="contacts.html">Контакты</a></li><li><a href="aihelper.html" class="active">ИИ-помощник</a></li><li><a href="tuning.html">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline">Войти</a>
+        <a href="auth.html" class="btn">Регистрация</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="ai-clean-page">
+  <div class="container">
+    <section class="ai-clean-hero">
+      <div class="ai-clean-hero-copy">
+        <span class="section-label">ИИ-помощник</span>
+        <h1>Чат для подбора тюнинга</h1>
+        <p>Опишите автомобиль, бюджет и желаемый результат. Помощник подскажет подходящие направления работ и поможет подготовиться к заявке.</p>
+        <div class="ai-clean-actions">
+          <a class="btn" href="#aiChat">Задать вопрос</a>
+          <a class="btn btn-outline" href="tuning.html">Оставить заявку</a>
+        </div>
+      </div>
+      <div class="ai-clean-hero-card" aria-hidden="true">
+        <div class="ai-pulse-dot"></div>
+        <strong>Онлайн-консультация</strong>
+        <span>Подбор услуг по описанию задачи</span>
+      </div>
+    </section>
+
+    <section class="ai-clean-card" id="aiChat">
+      <aside class="ai-clean-sidebar">
+        <span class="section-label">Подсказки</span>
+        <h2>С чего начать?</h2>
+        <p>Нажмите на готовый вопрос или напишите свой. Чем больше деталей, тем точнее рекомендация.</p>
+        <div class="assistant-prompts ai-clean-prompts">
+          <button type="button">Хочу сделать автомобиль агрессивнее внешне</button>
+          <button type="button">Что выбрать для защиты кузова?</button>
+          <button type="button">Что можно сделать до 100 000 ₽?</button>
+          <button type="button">Как улучшить звук и комфорт в салоне?</button>
+        </div>
+      </aside>
+
+      <div class="chat-box gigachat-box ai-clean-chat">
+        <div class="ai-chat-topbar">
+          <div>
+            <strong>Чат с помощником</strong>
+            <span>Отвечает по вопросам тюнинга и услуг</span>
+          </div>
+          <span class="ai-online-badge">GigaChat</span>
+        </div>
+        <div id="gigaMessages" class="chat-messages">
+          <div class="message bot">Здравствуйте! Напишите, что хотите изменить в автомобиле, и я предложу подходящие варианты.</div>
+        </div>
+        <form id="gigaForm" class="assistant-chat-form">
+          <textarea id="gigaMessage" maxlength="2000" placeholder="Например: хочу сделать BMW агрессивнее внешне, бюджет 150 000 ₽" required></textarea>
+          <button class="btn" type="submit">Отправить</button>
+        </form>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer>
+<script>
+async function api(url, options={}){
+  const r = await fetch(url,{ headers:{'Content-Type':'application/json', ...(options.headers||{})}, ...options});
+  let d = {};
+  try { d = await r.json(); } catch (_) {}
+  if(!r.ok||d.success===false) throw new Error(d.error||'Помощник сейчас недоступен');
+  return d;
+}
+function esc(text){ const div=document.createElement('div'); div.textContent=text || ''; return div.innerHTML; }
+function addMessage(targetId, text, type='bot'){
+  const box=document.getElementById(targetId); const div=document.createElement('div');
+  div.className='message '+type; div.innerHTML=esc(text);
+  box.appendChild(div); box.scrollTop=box.scrollHeight;
+  return div;
+}
+document.querySelectorAll('.assistant-prompts button').forEach((button)=>{
+  button.addEventListener('click', ()=>{ document.getElementById('gigaMessage').value = button.textContent.trim(); document.getElementById('gigaMessage').focus(); });
+});
+document.getElementById('gigaForm').addEventListener('submit', async (event)=>{
+  event.preventDefault();
+  const input=document.getElementById('gigaMessage'); const message=input.value.trim(); if(!message) return;
+  addMessage('gigaMessages', message, 'user'); input.value='';
+  const pending = addMessage('gigaMessages', 'Печатаю ответ...', 'bot');
+  const button = event.currentTarget.querySelector('button'); button.disabled = true;
+  try { const data = await api('/api/gigachat/chat', { method:'POST', body: JSON.stringify({message}) }); pending.innerHTML = esc(data.answer); }
+  catch(error) { pending.innerHTML = esc(error.message || 'Помощник сейчас недоступен.'); }
+  finally { button.disabled = false; input.focus(); }
+});
+</script>
+<script src="js/nav.js"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

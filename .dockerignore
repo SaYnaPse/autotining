@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+*.pyc
+*.pyo
+*.zip
+.git
+.gitignore
+.DS_Store
+node_modules

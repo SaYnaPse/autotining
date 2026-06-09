@@ -1,0 +1,24 @@
+services:
+  app:
+    build: .
+    container_name: alfa-tuning-app
+    ports:
+      - "3000:3000"
+    environment:
+      SESSION_SECRET: "${SESSION_SECRET:-change-this-secret-before-hosting}"
+      DATA_ENCRYPTION_KEY: "${DATA_ENCRYPTION_KEY:-}"
+      GIGACHAT_CREDENTIALS: "${GIGACHAT_CREDENTIALS:-}"
+      GIGACHAT_SCOPE: "${GIGACHAT_SCOPE:-GIGACHAT_API_PERS}"
+      GIGACHAT_MODEL: "${GIGACHAT_MODEL:-GigaChat}"
+      GIGACHAT_VERIFY_SSL: "${GIGACHAT_VERIFY_SSL:-false}"
+      GIGACHAT_TIMEOUT: "${GIGACHAT_TIMEOUT:-45}"
+      GIGACHAT_OAUTH_URL: "${GIGACHAT_OAUTH_URL:-https://ngw.devices.sberbank.ru:9443/api/v2/oauth}"
+      GIGACHAT_CHAT_URL: "${GIGACHAT_CHAT_URL:-https://gigachat.devices.sberbank.ru/api/v1/chat/completions}"
+      ADMIN_EMAIL: "${ADMIN_EMAIL:-}"
+      ADMIN_PASSWORD: "${ADMIN_PASSWORD:-}"
+      ADMIN_NAME: "${ADMIN_NAME:-Администратор сайта}"
+      ADMIN_PHONE: "${ADMIN_PHONE:-}"
+    volumes:
+      - ./server:/app/server
+      - ./client:/app/client
+    restart: unless-stopped

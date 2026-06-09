@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Контакты</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-contacts">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/" class="">Главная</a></li><li><a href="services.html" class="">Услуги</a></li><li><a href="gallery.html" class="">Галерея</a></li><li><a href="portfolio.html" class="">Портфолио</a></li><li><a href="about.html" class="">О нас</a></li><li><a href="contacts.html" class="active">Контакты</a></li><li><a href="aihelper.html" class="">ИИ-помощник</a></li><li><a href="tuning.html" class="">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons"><a href="auth.html" class="btn btn-outline">Войти</a><a href="auth.html" class="btn">Регистрация</a></div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="alfa-page-hero">
+    <div class="container">
+      <div class="alfa-hero-split">
+        <div class="alfa-hero-copy">
+          <span class="alfa-eyebrow">Контакты</span>
+          <h1>Свяжитесь с тюнинг-ателье <span>удобным способом</span></h1>
+          <p>Оставьте заявку на консультацию, уточните детали заявкуа или выберите канал связи. Все обращения помогают быстрее рассчитать стоимость и подобрать подходящий формат доработки автомобиля.</p>
+          <div class="alfa-hero-actions"><a class="btn" href="#contactForm">Написать нам</a><button class="btn btn-outline" onclick="openModal('directionsModal')">Построить маршрут</button></div>
+        </div>
+        <aside class="alfa-side-card">
+          <span class="alfa-eyebrow">Консультация</span>
+          <h3>Ответ по заявке</h3>
+          <p>Менеджер связывается с клиентом, уточняет автомобиль, желаемые работы, бюджет и удобное время визита.</p>
+          <div class="alfa-card-lines">
+            <div class="alfa-card-line"><span>Телефон</span><strong>+7 (800) 000-00-00</strong></div>
+            <div class="alfa-card-line"><span>Почта</span><strong>info@alfatuning.local</strong></div>
+            <div class="alfa-card-line"><span>Город</span><strong>Оренбург</strong></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <section class="contact-form-section">
+        <span class="section-label">Обратная связь</span>
+        <h2>Оставить сообщение</h2>
+        <p>Заполните короткую форму, чтобы сотрудник тюнинг-ателье связался с вами и помог подобрать услугу.</p>
+        <form id="contactForm" class="contact-form">
+          <div class="form-row">
+            <div class="form-group"><label>Имя</label><input name="name" required placeholder="Ваше имя"></div>
+            <div class="form-group"><label>Телефон</label><input name="phone" required placeholder="+7 (___) ___-__-__"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group"><label>Электронная почта</label><input name="email" type="email" placeholder="mail@example.ru"></div>
+            <div class="form-group"><label>Тема обращения</label><select name="topic"><option>Консультация по услуге</option><option>Расчет стоимости</option><option>Статус заявки</option><option>Другое</option></select></div>
+          </div>
+          <div class="form-group wide"><label>Сообщение</label><textarea name="message" required placeholder="Опишите автомобиль, желаемую доработку и удобное время для связи"></textarea></div>
+          <button class="btn" type="submit">Отправить сообщение</button>
+        </form>
+      </section>
+
+      <aside class="contact-info">
+        <span class="section-label">Информация</span>
+        <h2>Данные сервиса</h2>
+        <p>Контактные данные оформлены в едином стиле сайта: карточки, красные акценты и короткая структура.</p>
+        <div class="contact-details">
+          <div class="contact-item"><div class="contact-icon">📍</div><div><h3>Адрес</h3><p>г. Оренбург, ул. Пушкина, дом Колотушкина</p></div></div>
+          <div class="contact-item"><div class="contact-icon">☎</div><div><h3>Телефон</h3><p>+7 (800) 000-00-00</p></div></div>
+          <div class="contact-item"><div class="contact-icon">✉</div><div><h3>Почта</h3><p>info@alfatuning.local</p></div></div>
+          <div class="contact-item"><div class="contact-icon">⏱</div><div><h3>График</h3><p>ежедневно с 09:00 до 20:00</p></div></div>
+        </div>
+        <div class="social-buttons"><a class="social-btn" href="#">Telegram</a><a class="social-btn" href="#">VK</a><a class="social-btn" href="#">YouTube</a></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="map-section">
+    <div class="container">
+      <div class="map-container">
+        <div class="map-placeholder">
+          <div>
+            <span class="alfa-eyebrow">Маршрут</span>
+            <h2>Как добраться</h2>
+            <p>Выберите удобный картографический сервис, чтобы построить маршрут до тюнинг-ателье. Блок выполнен в том же светлом корпоративном стиле, что и остальные разделы сайта.</p>
+            <div class="directions-options"><button class="btn" onclick="openModal('directionsModal')">Выбрать карту</button><a class="btn btn-outline" href="services.html">Посмотреть услуги</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="directionsModal" class="modal"><div class="modal-content"><span class="close" data-close="directionsModal">&times;</span><span class="section-label">Маршрут</span><h2>Выберите сервис карт</h2><p>Откройте маршрут в удобном сервисе.</p><div class="directions-options"><button class="btn" onclick="openDirections('yandex')">Яндекс Карты</button><button class="btn btn-outline" onclick="openDirections('google')">Google Maps</button><button class="btn btn-outline" onclick="openDirections('2gis')">2ГИС</button></div></div></div>
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta"><a href="/" class="logo">АльфаТюнинг</a><p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p></div>
+    <div class="social-links"><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a></div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/contacts.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

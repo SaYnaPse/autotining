@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Заявка</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-transport">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/" class="">Главная</a></li><li><a href="services.html" class="">Услуги</a></li><li><a href="gallery.html" class="">Галерея</a></li><li><a href="portfolio.html" class="">Портфолио</a></li><li><a href="about.html" class="">О нас</a></li><li><a href="contacts.html" class="">Контакты</a></li><li><a href="aihelper.html" class="">ИИ-помощник</a></li><li><a href="tuning.html" class="active">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline">Войти</a>
+        <a href="tuning.html" class="btn">Заявка</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="customer-site">
+  <section class="customer-hero request-hero-clean">
+    <div class="container customer-hero-grid">
+      <div class="customer-hero-card"><span class="section-label">Заявка на тюнинг</span><h1>Расскажите, каким должен стать ваш автомобиль</h1><p>Заполните форму, прикрепите фото и укажите желаемый результат. Мы свяжемся с вами для консультации и расчёта.</p><div class="hero-actions-clean"><a class="btn" href="#request">Заполнить форму</a><a class="btn btn-outline" href="services.html">Посмотреть услуги</a></div></div>
+      <aside class="customer-info-card"><span class="section-label">Что можно заказать</span><h2>Индивидуальная доработка под ваши задачи</h2><p>В заявку можно включить внешний стиль, интерьер, звук, защиту кузова, подвеску, тормоза и техническую настройку.</p><div class="info-list-clean"><div><span>1</span><strong>Экстерьер и защита</strong></div><div><span>2</span><strong>Интерьер и комфорт</strong></div><div><span>3</span><strong>Техника и звук</strong></div></div></aside>
+    </div>
+  </section>
+  <section class="section" id="request"><div class="container"><div class="request-wrap clean-request-wrap"><section class="request-section"><span class="section-label">Форма заявки</span><h2>Данные автомобиля и пожелания</h2><form id="transportForm" class="request-form clean-form"><div class="form-grid"><div class="form-group"><label>Выберите автомобиль</label><select id="carId"></select></div><div class="form-group"><label>Тип автомобиля</label><input id="vehicleType" placeholder="Седан / SUV / Купе" required></div><div class="form-group"><label>Текущее состояние</label><input id="pickupCity" placeholder="Например: сток, Stage 1" required></div><div class="form-group"><label>Желаемый результат</label><input id="deliveryCity" placeholder="Например: новый обвес, салон, +80 л.с." required></div><div class="form-group"><label>Категория работ</label><select id="transportType" required><option>Экстерьер</option><option>Интерьер</option><option>Технический тюнинг</option><option>Подвеска и тормоза</option><option>Детейлинг и защита</option></select></div><div class="form-group"><label>Желаемая дата визита</label><input id="preferredDate" type="date"></div><div class="form-group"><label>Желаемый срок готовности</label><input id="deliveryDeadline" type="date"></div><div class="form-group"><label>Бюджет, ₽</label><input id="budget" type="number" min="0"></div><div class="form-group"><label>Фото автомобиля</label><input id="projectPhoto" type="file" accept="image/png,image/jpeg,image/webp"><small>Фото поможет точнее оценить объём работ.</small></div></div><label class="check-row"><input id="insuranceRequired" type="checkbox"> <span>Нужны гарантийные документы или сертификаты на установленные элементы</span></label><div class="form-group"><label>Комментарий</label><textarea id="transportNotes" rows="4" placeholder="Опишите желаемый результат"></textarea></div><button class="btn btn-full" type="submit">Отправить заявку</button><p id="transportMessage" class="page-message"></p></form></section><aside class="request-sidebar clean-sidebar"><h3>Что будет после отправки</h3><div class="sidebar-list"><div class="sidebar-item"><div class="icon-badge">1</div><div><strong>Свяжемся с вами</strong><p>Уточним детали и при необходимости попросим дополнительные фото.</p></div></div><div class="sidebar-item"><div class="icon-badge">2</div><div><strong>Подготовим предложение</strong><p>Подберём услуги, материалы и ориентировочные сроки выполнения.</p></div></div><div class="sidebar-item"><div class="icon-badge">3</div><div><strong>Согласуем визит</strong><p>После подтверждения запланируем удобное время для осмотра автомобиля.</p></div></div></div></aside></div></div></section>
+</main>
+<script>
+async function api(url, options = {}) { const res = await fetch(url, { headers:{'Content-Type':'application/json'}, ...options }); const data = await res.json(); if(!res.ok || data.success === false) throw new Error(data.error || 'Ошибка'); return data; }
+async function uploadSelectedFile(inputId) { const input = document.getElementById(inputId); if (!input || !input.files || !input.files[0]) return null; const file = input.files[0]; if (!file.type.startsWith('image/')) throw new Error('Можно загрузить только изображение.'); if (file.size > 4 * 1024 * 1024) throw new Error('Размер фото должен быть до 4 МБ.'); const dataUrl = await new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(file); }); const response = await api('/api/uploads/base64', { method:'POST', body: JSON.stringify({ filename:file.name, data_url:dataUrl }) }); return response.url; }
+async function loadCars() { try { const { cars } = await api('/api/cars'); const select = document.getElementById('carId'); select.innerHTML = '<option value="">Укажу в комментарии</option>' + cars.map(car => `<option value="${car.id}">${car.make} ${car.model} ${car.year || ''}</option>`).join(''); } catch { document.getElementById('carId').innerHTML = '<option value="">Укажу в комментарии</option>'; } }
+document.getElementById('transportForm').addEventListener('submit', async (e) => { e.preventDefault(); const msg = document.getElementById('transportMessage'); try { const currentConfig = document.getElementById('pickupCity').value; const desiredResult = document.getElementById('deliveryCity').value; const category = document.getElementById('transportType').value; const photoUrl = document.getElementById('projectPhoto') ? await uploadSelectedFile('projectPhoto') : null; await api('/api/transport-orders', { method:'POST', body: JSON.stringify({ car_id: document.getElementById('carId').value || null, vehicle_type: document.getElementById('vehicleType').value, pickup_city: currentConfig, delivery_city: desiredResult, route: `${category}: ${currentConfig} → ${desiredResult}`, transport_type: category, preferred_date: document.getElementById('preferredDate').value, delivery_deadline: document.getElementById('deliveryDeadline').value, budget: document.getElementById('budget').value, insurance_required: document.getElementById('insuranceRequired').checked, notes: document.getElementById('transportNotes').value, photo_url: photoUrl })}); msg.textContent = 'Заявка отправлена. Мы свяжемся с вами после обработки обращения.'; msg.className = 'page-message success'; e.target.reset(); } catch (error) { msg.textContent = error.message.includes('авторизация') ? 'Для оформления заявки войдите в аккаунт.' : error.message; msg.className = 'page-message error'; }});
+loadCars();
+</script>
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links"><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a></div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

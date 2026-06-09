@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Личный кабинет</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-profile">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/" class="">Главная</a></li><li><a href="services.html" class="">Услуги</a></li><li><a href="gallery.html" class="">Галерея</a></li><li><a href="portfolio.html" class="">Портфолио</a></li><li><a href="about.html" class="">О нас</a></li><li><a href="contacts.html" class="">Контакты</a></li><li><a href="aihelper.html" class="">ИИ-помощник</a></li><li><a href="tuning.html" class="">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline">Войти</a>
+        <a href="tuning.html" class="btn">Заявка</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="profile-page-clean">
+  <section class="profile-hero-clean">
+    <div class="container profile-hero-grid-clean">
+      <div class="profile-welcome-card">
+        <span class="section-label">Личный кабинет</span>
+        <h1 id="userName">Пользователь</h1>
+        <p>Здесь можно посмотреть свои заявки, уточнить контактные данные и проверить текущий этап обслуживания.</p>
+        <div class="profile-actions-clean"><a href="services.html" class="btn">Выбрать услугу</a><a href="tuning.html" class="btn btn-outline">Новая заявка</a><button class="btn btn-light" id="logoutBtn">Выйти</button></div>
+      </div>
+      <aside class="profile-account-card">
+        <span class="section-label">Контакты</span>
+        <form id="profileForm" class="profile-form clean-form">
+          <div class="form-group"><label>Имя</label><input id="profileName" required></div>
+          <div class="form-group"><label>Email</label><input id="profileEmail" type="email" required></div>
+          <div class="form-group"><label>Телефон</label><input id="profilePhone"></div>
+          <button class="btn btn-full" type="submit">Сохранить изменения</button><p id="profileMessage" class="page-message"></p>
+        </form>
+      </aside>
+    </div>
+  </section>
+  <section class="section profile-content-clean">
+    <div class="container profile-layout-clean">
+      <section class="profile-panel-clean">
+        <div class="panel-head-clean"><div><span class="section-label">Мои заявки</span><h2>Записи на услуги</h2></div><a class="btn btn-outline" href="services.html">Оформить запись</a></div>
+        <div id="userAppointments" class="appointments-list profile-list-clean"></div>
+        <div class="panel-head-clean second"><div><span class="section-label">Индивидуальный тюнинг</span><h2>Персональные заявки</h2></div><a class="btn btn-outline" href="tuning.html">Оставить заявку</a></div>
+        <div id="transportOrders" class="appointments-list profile-list-clean"></div>
+      </section>
+      <aside class="profile-sidebar-clean">
+        <div class="profile-info-card-clean"><span>Тип аккаунта</span><strong id="profileRole" class="readonly-value">—</strong></div>
+        <div class="profile-info-card-clean"><span>Дата регистрации</span><strong id="profileCreated" class="readonly-value">—</strong></div>
+        <form id="passwordForm" class="password-form clean-form"><h3>Смена пароля</h3><div class="form-group"><label>Текущий пароль</label><input id="currentPassword" type="password" required></div><div class="form-group"><label>Новый пароль</label><input id="newPassword" type="password" required></div><button class="btn btn-outline btn-full" type="submit">Изменить пароль</button><p id="passwordMessage" class="page-message"></p></form>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links"><a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a></div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/profile.js"></script>
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

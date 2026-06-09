@@ -1,0 +1,10 @@
+{
+  "name": "autotuning-website",
+  "version": "2.0.0",
+  "description": "АльфаТюнинг website with GigaChat chat assistant and private owner setup",
+  "scripts": {
+    "start": "python app.py",
+    "dev": "python app.py"
+  },
+  "notes": "Запуск проекта описан в README.md. Готовых публичных логинов и паролей нет."
+}

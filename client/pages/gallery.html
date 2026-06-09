@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Галерея</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-gallery">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="/" class="">Главная</a></li><li><a href="services.html" class="">Услуги</a></li><li><a href="gallery.html" class="active">Галерея</a></li><li><a href="portfolio.html" class="">Портфолио</a></li><li><a href="about.html" class="">О нас</a></li><li><a href="contacts.html" class="">Контакты</a></li><li><a href="aihelper.html" class="">ИИ-помощник</a></li><li><a href="tuning.html" class="">Оставить заявку</a></li></ul></nav></div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline">Войти</a>
+        <a href="auth.html" class="btn">Регистрация</a>
+      </div>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="page-hero"><div class="container"><div class="page-hero-grid"><div class="page-hero-copy"><span class="section-label">Галерея работ</span><h1>Реализованные заявкуы и визуальные примеры</h1><p>Галерея показывает примеры работ и помогает оценить стиль тюнинг-ателье перед оформлением заявки.</p><div class="page-hero-badges"><span class="badge">Экстерьер</span><span class="badge">Интерьер</span><span class="badge">Техника</span></div></div><div class="page-hero-media"><img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=1400&q=80" alt="Галерея"><div class="page-hero-note"><strong>Визуальный каталог</strong><p>Карточки фильтруются по категориям и открываются в слайдере.</p></div></div></div></div></section>
+  <section class="page-section"><div class="container"><div class="section-head"><div><span class="section-label">Фильтры</span><h2>Выберите категорию</h2></div></div><div class="filter-buttons gallery-filters"><button class="filter-btn active" data-filter="all">Все</button><button class="filter-btn" data-filter="exterior">Экстерьер</button><button class="filter-btn" data-filter="interior">Интерьер</button><button class="filter-btn" data-filter="performance">Техника</button><button class="filter-btn" data-filter="audio">Аудио</button><button class="filter-btn" data-filter="detailing">Детейлинг</button></div><div id="galleryItems" class="gallery-items"></div></div></section>
+</main>
+<div id="galleryModal" class="modal"><div class="modal-content modal-wide gallery-modal"><span class="close" data-close="galleryModal">&times;</span><div class="gallery-slider"><button class="slider-btn prev" onclick="changeSlide(-1)">‹</button><div class="slide-content"><img id="slideImage" src="" alt=""><div class="slide-info"><h2 id="slideTitle"></h2><p id="slideDescription"></p><div class="slide-details"><span id="slideCategory"></span><span id="slideDate"></span></div></div></div><button class="slider-btn next" onclick="changeSlide(1)">›</button></div></div></div>
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/gallery.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Панель управления</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-admin">
+<header class="site-header admin-header">
+  <div class="container">
+    <div class="header-content admin-header-content">
+      <a href="/admin" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu"><nav><ul><li><a href="#" class="active" data-section="appointments">Заявки</a></li><li><a href="#" data-section="transport">Индивидуальные заявки</a></li><li><a href="#" data-section="users">Пользователи</a></li><li><a href="#" data-section="services">Услуги</a></li><li><a href="#" data-section="cars">Автомобили</a></li><li><a href="#" data-section="gallery">Галерея</a></li><li><a href="#" data-section="reviews">Отзывы</a></li><li><a href="#" data-section="logs">Журнал</a></li><li><a href="/">На сайт</a></li></ul></nav></div>
+      <div class="auth-buttons admin-auth"><span id="adminName" class="user-welcome">—</span><button class="btn btn-outline" id="logoutBtn">Выйти</button></div>
+    </div>
+  </div>
+</header>
+<main class="admin-main"><div class="container"><section class="admin-hero"><div class="admin-hero-copy"><span class="section-label">Панель управления</span><h1>Рабочий кабинет сотрудника</h1><p>Единая панель для заявок, заявок, пользователей, услуг, автомобилей, галереи и отзывов.</p></div><div class="admin-stats" id="adminStats"><div class="admin-stat"><span>Заявки</span><strong id="statAppointments">0</strong></div><div class="admin-stat"><span>Индивидуальные заявки</span><strong id="statOrders">0</strong></div><div class="admin-stat"><span>Пользователи</span><strong id="statUsers">0</strong></div><div class="admin-stat"><span>Услуги</span><strong id="statServices">0</strong></div><div class="admin-stat"><span>Активные</span><strong id="statActiveOrders">0</strong></div><div class="admin-stat"><span>Завершено</span><strong id="statCompleted">0</strong></div></div></section>
+<section id="appointments-section" class="admin-section active"><div class="section-head"><div><span class="section-kicker">Работа с клиентами</span><h2>Все заявки</h2><p>Здесь отображаются обращения с формы услуг и формы индивидуальный тюнинга.</p></div><button class="btn btn-outline" id="refreshAdminBtn" type="button">Обновить</button></div><div class="admin-filters"><input id="appointmentSearch" type="search" placeholder="Поиск по клиенту, авто, услуге"><select id="appointmentStatusFilter"><option value="">Все обращения</option></select></div><div id="appointmentsList" class="appointments-list"></div></section>
+<section id="transport-section" class="admin-section"><div class="section-head"><div><span class="section-kicker">Индивидуальные работы</span><h2>Индивидуальный тюнингы</h2></div></div><div class="admin-filters"><input id="orderSearch" type="search" placeholder="Поиск по клиенту, авто, концепции"><select id="orderStatusFilter"><option value="">Все статусы</option></select></div><div id="transportList" class="appointments-list"></div></section>
+<section id="users-section" class="admin-section"><div class="section-head with-action"><div><span class="section-kicker">Команда и доступ</span><h2>Пользователи</h2></div><button class="btn" id="createUserBtn">Добавить пользователя</button></div><div id="usersList" class="users-list"></div></section>
+<section id="services-section" class="admin-section"><div class="section-head with-action"><div><span class="section-kicker">Сайт и прайс</span><h2>Услуги</h2></div><button class="btn" id="createServiceBtn">Добавить услугу</button></div><div id="servicesList" class="services-list"></div></section>
+<section id="cars-section" class="admin-section"><div class="section-head with-action"><div><span class="section-kicker">Внутренний справочник</span><h2>Автомобили</h2></div><button class="btn" id="createCarBtn">Добавить автомобиль</button></div><div id="carsList" class="services-list"></div></section>
+<section id="gallery-section" class="admin-section"><div class="section-head with-action"><div><span class="section-kicker">Визуальный контент</span><h2>Галерея</h2></div><button class="btn" id="createGalleryBtn">Добавить запись</button></div><div id="galleryList" class="services-list"></div></section>
+<section id="reviews-section" class="admin-section"><div class="section-head with-action"><div><span class="section-kicker">Социальное доказательство</span><h2>Отзывы</h2></div><button class="btn" id="createReviewBtn">Добавить отзыв</button></div><div id="reviewsList" class="services-list"></div></section>
+<section id="logs-section" class="admin-section"><div class="section-head"><div><span class="section-kicker">История действий</span><h2>Журнал действий</h2></div><p>Отображаются созданные заявки, изменения обращений, изменений и сбросы паролей.</p></div><div id="logsList" class="logs-list"></div></section></div></main>
+<div id="entityModal" class="modal"><div class="modal-content modal-wide admin-modal"><span class="close" data-close="entityModal">&times;</span><h2 id="entityModalTitle">Редактирование</h2><form id="entityForm" class="request-form"></form></div></div>
+<div id="userPasswordModal" class="modal"><div class="modal-content admin-modal"><span class="close" data-close="userPasswordModal">&times;</span><h2>Сброс пароля</h2><form id="userPasswordForm" class="request-form"><input type="hidden" id="passwordUserId"><div class="form-group"><label for="newPassword">Новый пароль</label><input id="newPassword" type="text" minlength="6" placeholder="Минимум 6 символов"></div><button class="btn" type="submit">Сбросить пароль</button><p id="passwordResetResult" class="page-message"></p></form></div></div>
+
+<script src="js/nav.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

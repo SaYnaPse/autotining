@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АльфаТюнинг — Вход</title>
+  <link rel="stylesheet" href="css/style.css?v=401">
+</head>
+<body class="page-auth">
+<header class="site-header">
+  <div class="container">
+    <div class="header-content header-inner">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+      <div class="nav-menu" id="navMenu">
+        <nav>
+          <ul>
+            <li><a href="/">Главная</a></li>
+            <li><a href="services.html">Услуги</a></li>
+            <li><a href="gallery.html">Галерея</a></li>
+            <li><a href="portfolio.html">Портфолио</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li><li><a href="aihelper.html">ИИ-помощник</a></li>
+            <li><a href="tuning.html">Оставить заявку</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="auth-buttons" id="authButtons">
+        <a href="auth.html" class="btn btn-outline active">Войти</a>
+        <a href="auth.html" class="btn">Регистрация</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="auth-page-v2">
+  <div class="container">
+    <div class="auth-shell-v2">
+      <section class="auth-visual-v2">
+        <span class="section-label">Личный кабинет</span>
+        <h1>Вход в систему тюнинг-ателье</h1>
+        <p>Авторизуйтесь, чтобы отслеживать заявки, просматривать историю обращений и получать информацию о статусе выполнения заявкуа.</p>
+        <div class="auth-benefits-v2">
+          <div>
+            <strong>Заявки</strong>
+            <span>оформление и история обращений</span>
+          </div>
+          <div>
+            <strong>Статусы</strong>
+            <span>контроль этапов выполнения работ</span>
+          </div>
+          <div>
+            <strong>Поддержка</strong>
+            <span>быстрая связь с тюнинг-ателье</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="auth-card-v2">
+        <div class="auth-card-head-v2">
+          <div>
+            <span class="auth-kicker-v2">АльфаТюнинг</span>
+            <h2>Личный кабинет</h2>
+          </div>
+          <span class="auth-lock-v2">A</span>
+        </div>
+
+        <div class="auth-tabs auth-tabs-v2">
+          <button class="tab-btn active" data-tab="login" type="button" onclick="switchForm('login')">Вход</button>
+          <button class="tab-btn" data-tab="register" type="button" onclick="switchForm('register')">Регистрация</button>
+        </div>
+
+        <div id="authMessage" class="auth-message-v2 hidden" role="status"></div>
+
+        <form id="loginForm" class="auth-form active" autocomplete="on">
+          <div class="form-group">
+            <label for="loginEmail">Электронная почта</label>
+            <input id="loginEmail" name="email" type="email" required placeholder="mail@example.ru">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Пароль</label>
+            <input id="loginPassword" name="password" type="password" required placeholder="Введите пароль">
+          </div>
+          <button class="btn btn-full" type="submit">Войти</button>
+        </form>
+
+        <form id="registerForm" class="auth-form" autocomplete="on">
+          <div class="form-grid-v2">
+            <div class="form-group">
+              <label for="registerName">Имя</label>
+              <input id="registerName" name="name" required placeholder="Ваше имя">
+            </div>
+            <div class="form-group">
+              <label for="registerPhone">Телефон</label>
+              <input id="registerPhone" name="phone" placeholder="+7 (___) ___-__-__">
+            </div>
+            <div class="form-group wide">
+              <label for="registerEmail">Электронная почта</label>
+              <input id="registerEmail" name="email" type="email" required placeholder="mail@example.ru">
+            </div>
+            <div class="form-group">
+              <label for="registerPassword">Пароль</label>
+              <input id="registerPassword" name="password" type="password" required placeholder="Минимум 8 символов и цифра">
+            </div>
+            <div class="form-group">
+              <label for="registerConfirmPassword">Повтор пароля</label>
+              <input id="registerConfirmPassword" name="confirmPassword" type="password" required placeholder="Повторите пароль">
+            </div>
+          </div>
+          <label class="form-check auth-check-v2">
+            <input id="agree" type="checkbox" required>
+            <span>Согласен на обработку персональных данных</span>
+          </label>
+          <button class="btn btn-full" type="submit">Создать аккаунт</button>
+        </form>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container footer-content">
+    <div class="footer-meta">
+      <a href="/" class="logo">АльфаТюнинг</a>
+      <p>Тюнинг-ателье полного цикла: подбор решений, консультация, заявка онлайн и контроль выполнения заказа.</p>
+    </div>
+    <div class="social-links">
+      <a href="#" aria-label="Telegram">TG</a><a href="#" aria-label="VK">VK</a><a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer>
+<script src="js/nav.js"></script>
+<script src="js/auth.js?v=240"></script>
+<script src="js/gigachat-chat.js?v=2"></script>
+<script src="js/content-editor.js?v=1"></script>
+</body>
+</html>
